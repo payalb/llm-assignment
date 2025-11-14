@@ -1,0 +1,15 @@
+# Pan Card Tampering Flask App  
+# Ignore file for Python projects
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+ENV/
+.venv/
+.idea/
+.vscode/
+dist/
+build/
+node_modules/

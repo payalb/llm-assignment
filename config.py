@@ -1,0 +1,51 @@
+import os
+from   os import environ
+
+basedir = os.path.abspath(os.path.dirname(__file__))
+
+class Config(object):
+
+    DEBUG = False
+    TESTING = False
+    ENV="production"
+    SECRET_KEY = 'pianalytix'
+
+    DB_NAME = "production-db"
+    DB_USERNAME = "root"
+    DB_PASSWORD = "pianalytix"
+
+    UPLOADS = os.path.join(basedir, 'app', 'static', 'uploads')
+    EXISTING_FILE = os.path.join(basedir, 'app', 'static', 'original')
+    GENERATED_FILE = os.path.join(basedir, 'app', 'static', 'generated')
+
+    SESSION_COOKIE_SECURE = True
+    DEFAULT_THEME = None
+
+
+class ProductionConfig(Config):
+    pass
+
+class DevelopmentConfig(Config):
+    DEBUG = True
+
+    DB_NAME = "production-db"
+    DB_USERNAME = "root"
+    DB_PASSWORD = "pianalytix"
+
+    UPLOADS = os.path.join(basedir, 'app', 'static', 'uploads')
+    SESSION_COOKIE_SECURE = False
+
+
+class TestingConfig(Config):
+    DEBUG = True
+
+    DB_NAME = "production-db"
+    DB_USERNAME = "root"
+    DB_PASSWORD = "pianalytix"
+
+    UPLOADS = os.path.join(basedir, 'app', 'static', 'uploads')
+    SESSION_COOKIE_SECURE = False
+
+ 
+class DebugConfig(Config):
+    DEBUG = False
